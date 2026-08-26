@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қаражар орта мектебі</title>
+<meta name="description" content="Қаражар орта мектебінің ресми ақпараттық сайты">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <div class="logo">Қ</div>
+      <div><strong id="schoolNameNav">ҚАРАЖАР ОРТА МЕКТЕБІ</strong><span>Білім • Тәрбие • Болашақ</span></div>
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Басты бет</a>
+      <a href="#vr">VR гид</a>
+      <a href="#history">Мектеп тарихы</a>
+      <a href="#students">Мектеп оқушылары</a>
+      <a href="#graduates">Үздік түлектер</a>
+      <a href="#staff">Мектеп мұғалімдер құрамы</a>
+      <a href="#ai">ЖИ жұмыстары</a><span id="customNav"></span>
+      <button class="admin-open" onclick="openAdmin()">⚙ Басқару</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="eyebrow">Қош келдіңіз!</span>
+      <h1 id="heroTitle">Қаражар орта мектебі</h1>
+      <p id="heroText">Білімді ұрпақ — жарқын болашақ кепілі. Тарихымызды құрметтеп, болашаққа бірге қадам басамыз.</p>
+      <div class="actions">
+        <a class="btn primary" href="#vr">🥽 VR мектепке саяхат</a>
+        <a class="btn ghost" href="#history">Мектеп тарихы</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat"><b id="statStudents">612</b><span>Оқушы</span></div>
+      <div class="stat"><b id="statTeachers">48</b><span>Мұғалім</span></div>
+      <div class="stat"><b id="statRooms">25</b><span>Кабинет</span></div>
+      <div class="stat"><b id="statAwards">120+</b><span>Жетістік</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quick container">
+  <a href="#vr">🥽<b>VR гид</b><span>Мектепке виртуалды саяхат</span></a>
+  <a href="#history">📜<b>Мектеп тарихы</b><span>Өткеніміз бен бүгініміз</span></a>
+  <a href="#students">👨‍🎓<b>Мектеп оқушылары</b><span>Оқушылар тізімі</span></a>
+  <a href="#graduates">🎓<b>Үздік түлектер</b><span>Мектеп түлектері</span></a>
+  <a href="#staff">👩‍🏫<b>Мектеп мұғалімдер құрамы</b><span>Ұстаздар тізімі</span></a>
+  <a href="#ai">🤖<b>ЖИ жұмыстары</b><span>Жасанды интеллект жобалары</span></a>
+</section>
+
+<section id="vr" class="section dark">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">360° / VR</span><h2>Мектептің VR гиді</h2></div><p>Мектеп кеңістігін виртуалды форматта таныңыз.</p></div>
+  <div class="vr-box">
+    <div id="pano" class="pano"><div class="pano-placeholder">🎥<br><span>VR гид видеосы</span><small>Басқару панелінен видео жүктеңіз</small></div></div>
+    <div class="vr-info"><h3 id="vrTitle">Мектепке виртуалды саяхат</h3><p id="vrText">Мектеп ғимаратымен, кабинеттермен және негізгі орындармен танысыңыз.</p><div id="vrPlaces" class="chips"></div></div>
+  </div>
+</div>
+</section>
+
+<section id="history" class="section">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">Өткеннен — болашаққа</span><h2>Мектеп тарихы</h2></div><p id="historyIntro">Мектептің қалыптасу жолы мен маңызды кезеңдері.</p></div>
+  <div id="historyList" class="timeline"></div>
+</div>
+</section>
+
+<section id="students" class="section alt">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">Оқушылар</span><h2>Мектеп оқушылары</h2></div><p>Оқушылар туралы мәліметтерді басқару панелінен өзіңіз қоса аласыз.</p></div>
+  <div id="studentsGrid" class="cards"></div>
+</div>
+</section>
+
+<section id="graduates" class="section">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">Түлектер</span><h2>Үздік түлектер</h2></div></div>
+  <div id="graduatesGrid" class="cards"></div>
+</div>
+</section>
+
+<section id="staff" class="section alt">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">Ұжым</span><h2>Мектеп мұғалімдер құрамы</h2></div></div>
+  <div id="staffGrid" class="cards"></div>
+</div>
+</section>
+
+<section id="ai" class="section">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">Болашақ технологиясы</span><h2>ЖИ арқылы жасалған жұмыстар</h2></div><p>Оқушылар мен ұстаздардың цифрлық жобалары.</p></div>
+  <div id="aiGrid" class="cards"></div>
+</div>
+</section>
+<div id="customSections"></div>
+</main>
+
+<footer>
+<div class="container footer-inner">
+  <div><strong id="schoolNameFooter">Қаражар орта мектебі</strong><p>Білім • Тәрбие • Болашақ</p></div>
+  <div>© <span id="year"></span> Барлық құқықтар қорғалған</div>
+</div>
+</footer>
+
+<div id="adminModal" class="modal">
+<div class="admin-panel">
+  <div class="admin-head"><div><span class="eyebrow">CMS</span><h2>Сайтты басқару</h2></div><button onclick="closeAdmin()">✕</button></div>
+  <div id="loginBox">
+    <p>Әкімшілік панельге кіру үшін пароль енгізіңіз.</p>
+    <input id="adminPass" type="password" placeholder="Пароль">
+    <button class="btn primary full" onclick="loginAdmin()">Кіру</button>
+    <small>Демо пароль: <b>1234</b>. Нақты серверге орналастырғанда оны ауыстырыңыз.</small>
+  </div>
+  <div id="adminContent" class="hidden">
+    <div class="tabs">
+      <button class="active" onclick="showTab('general',this)">Негізгі</button>
+      <button onclick="showTab('historyTab',this)">Тарих</button>
+      <button onclick="showTab('people',this)">Адамдар</button>
+      <button onclick="showTab('aiTab',this)">ЖИ</button>
+      <button onclick="showTab('vrTab',this)">VR</button>
+      <button onclick="showTab('sectionsTab',this)">Бөлімдер</button>
+    </div>
+
+    <div id="general" class="tab">
+      <label>Мектеп атауы<input id="fSchoolName"></label>
+      <label>Басты тақырып<input id="fHeroTitle"></label>
+      <label>Басты мәтін<textarea id="fHeroText"></textarea></label>
+      <div class="form-grid">
+        <label>Оқушы саны<input id="fStudents"></label>
+        <label>Мұғалім саны<input id="fTeachers"></label>
+        <label>Кабинет саны<input id="fRooms"></label>
+        <label>Жетістік саны<input id="fAwards"></label>
+      </div>
+      <button class="btn primary" onclick="saveGeneral()">Сақтау</button>
+    </div>
+
+    <div id="historyTab" class="tab hidden">
+      <label>Кіріспе<textarea id="fHistoryIntro"></textarea></label>
+      <div id="historyAdmin"></div>
+      <button class="btn secondary" onclick="addHistory()">+ Тарихи кезең қосу</button>
+      <button class="btn primary" onclick="saveHistory()">Сақтау</button>
+    </div>
+
+    <div id="people" class="tab hidden">
+      <h3>👨‍🎓 Мектеп оқушылары</h3>
+      <div id="studentsAdmin"></div>
+      <button class="btn secondary" onclick="addPerson('students')">+ Оқушы қосу</button>
+      <hr>
+      <h3>🎓 Үздік түлектер</h3>
+      <div id="gradAdmin"></div>
+      <button class="btn secondary" onclick="addPerson('grad')">+ Үздік түлек қосу</button>
+      <hr>
+      <h3>👩‍🏫 Мектеп мұғалімдер құрамы</h3>
+      <div id="staffAdmin"></div>
+      <button class="btn secondary" onclick="addPerson('staff')">+ Мұғалім қосу</button>
+      <div class="save-row">
+        <button class="btn primary" onclick="savePeople()">Барлығын сақтау</button>
+      </div>
+    </div>
+    <div id="aiTab" class="tab hidden">
+      <div id="aiAdmin"></div>
+      <button class="btn secondary" onclick="addAI()">+ ЖИ жұмысын қосу</button>
+      <button class="btn primary" onclick="saveAI()">Сақтау</button>
+    </div>
+
+    <div id="vrTab" class="tab hidden">
+      <label>VR атауы<input id="fVrTitle"></label>
+      <label>VR сипаттамасы<textarea id="fVrText"></textarea></label>
+      <div class="upload-box"><label for="vrVideo" class="upload-btn">🎥 VR гидке видео таңдау</label><input id="vrVideo" type="file" accept="video/mp4,video/webm,video/*" hidden><span id="vrFileName">Видео таңдалмаған</span></div><div id="vrAdminPreview" class="admin-video-preview"></div>
+      <label>Мектеп орындары (үтірмен бөліңіз)<input id="fVrPlaces"></label>
+      <button class="btn primary" onclick="saveVR()">VR сақтау</button>
+      <button class="btn danger" onclick="clearMedia()">Медиа деректерін тазалау</button>
+      <p class="note">Бұл нұсқада контент браузердің localStorage қоймасында сақталады. Көп көлемді видео үшін кейін серверлік сақтау қосқан дұрыс.</p>
+    </div>
+
+    
+    <div id="sectionsTab" class="tab hidden">
+      <div class="section-tools">
+        <h3>➕ Өз бөлімдеріңіз</h3>
+        <p class="note">Мұнда жаңа бөлім қосып, атауын өзгертіп, өшіріп, ішіне мәтін, сурет, видео немесе YouTube сілтемесін орналастыра аласыз.</p>
+      </div>
+      <div id="customSectionsAdmin"></div>
+      <button class="btn secondary" onclick="addCustomSection()">+ Жаңа бөлім қосу</button>
+      <button class="btn primary" onclick="saveCustomSections()">Барлық бөлімдерді сақтау</button>
+    </div>
+
+<div class="admin-actions"><button class="btn danger" onclick="resetSite()">Барлық демо деректі қалпына келтіру</button><button class="btn ghost" onclick="closeAdmin()">Жабу</button></div>
+  </div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="app.js"></script>
+</body>
+</html>
